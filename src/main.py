@@ -6,7 +6,7 @@ NUM_HIDDEN_NODES = 2
 NUM_OUTPUT_NODES = 1
 NUM_NODES = NUM_INPUT_NODES + NUM_HIDDEN_NODES + NUM_OUTPUT_NODES
 ARRAY_SIZE = NUM_NODES + 1
-MAX_ITERATIONS = 50000
+MAX_ITERATIONS = 10
 E = 2.71828
 LEARNING_RATE = 0.20
 TARGET_ERROR = 0.005
@@ -105,6 +105,12 @@ def updateWeights(weights, values, expectedvalues, thresholds):
                 weights[inputNode][hiddenNode] += delta2 
                 thresholdDelta = LEARNING_RATE * -1 * hiddenErrorGradient; 
                 thresholds[hiddenNode] += thresholdDelta; # update each weighting for the theta delta3 = LEARNINGRATE * -1 * outputErrorGradient; thresholds[outputNode] += delta3; return sumOfSquaredErrors
+        # update each weighting for the theta 
+        delta3 = LEARNING_RATE * -1 * outputErrorGradient; 
+        thresholds[outputNode] += delta3
+
+    return sumOfSquaredErrors
+
 
 
 def displayNetwork(weights, values, thresholds, expectedValues): 
@@ -132,3 +138,6 @@ def displayNetwork(weights, values, thresholds, expectedValues):
     activateNetwork(weights, values, thresholds) 
     sumOfSquaredErrors = updateWeights(weights, values, expectedValues, thresholds) 
     print("%8.4f | %8.4f | %8.4f | err: %8.4f" % (values[1], values[2], values[5], sumOfSquaredErrors));
+
+
+main()
